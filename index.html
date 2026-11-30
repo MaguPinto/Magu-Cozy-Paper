@@ -115,8 +115,15 @@
     display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px;
     font-size: 13px; color: var(--morado-oscuro);
   }
-  .fotos2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .fotos2 img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; background: #fff; }
+  .fotos2 {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px;
+    scrollbar-width: none; border-radius: 12px;
+  }
+  .fotos2::-webkit-scrollbar { display: none; }
+  .fotos2 img {
+    flex: 0 0 100%; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px;
+    display: block; background: #fff; scroll-snap-align: start;
+  }
   .prod h3 { margin: 6px 0 0; font-size: 18px; }
   .prod .medida { color: var(--suave); font-size: 14px; margin: 0; }
   .precio { font-size: 22px; font-weight: 800; color: var(--rosa-fuerte); margin: 8px 0 0; }

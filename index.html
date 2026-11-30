@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magu Cozy Paper | Perforadoras y journaling en Bolivia</title>
+<meta name="description" content="Magu Cozy Paper: perforadoras de estampilla, bordes decorativos y material para journaling en Cochabamba, con envíos por correo a todo Bolivia.">
+<meta name="theme-color" content="#f7c6d9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #f7c6d9;
+    --rosa-fuerte: #e75c9a;
+    --morado: #b79be0;
+    --morado-suave: #f3ecfb;
+    --morado-oscuro: #5b3a86;
+    --crema: #fff8fb;
+    --card: #ffffff;
+    --texto: #3d2b4f;
+    --suave: #7a6a8c;
+    --borde: #f0d9e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--crema);
+    color: var(--texto);
+    font: 16px/1.6 Nunito, system-ui, sans-serif;
+  }
+  a { color: inherit; }
+  h1, h2, h3, .brand { font-family: Fraunces, serif; }
+  .site { width: min(980px, calc(100% - 28px)); margin: auto; }
+
+  /* Barra superior */
+  .top { position: sticky; top: 0; z-index: 50; background: var(--crema); padding: 10px 0; }
+  .topin { display: flex; justify-content: space-between; align-items: center; gap: 12px; position: relative; }
+  .brand { font-size: 22px; font-weight: 700; text-decoration: none; color: var(--morado-oscuro); display: inline-flex; align-items: center; gap: 8px; }
+  .logo { width: 44px; height: 44px; border-radius: 50%; display: inline-block; }
+  .logo-footer { width: 72px; height: 72px; margin: 0 auto 8px; }
+  .topr { display: flex; align-items: center; gap: 8px; }
+  .iconbtn {
+    min-height: 46px; min-width: 46px; padding: 0 14px;
+    border: 1px solid var(--borde); background: var(--card); border-radius: 14px;
+    font: 800 15px Nunito, sans-serif; color: var(--morado-oscuro);
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+    gap: 6px; cursor: pointer; position: relative;
+  }
+  .iconbtn:hover, .iconbtn:focus-visible { background: var(--morado-suave); }
+  .cartcount {
+    position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px;
+    border-radius: 10px; background: var(--rosa-fuerte); color: #fff; font: 800 12px/20px Nunito, sans-serif; text-align: center;
+  }
+  .burger { width: 46px; padding: 0; flex-direction: column; gap: 5px; }
+  .burger span { display: block; width: 20px; height: 2px; background: var(--morado-oscuro); border-radius: 2px; }
+  .nav {
+    display: none; position: absolute; right: 0; top: calc(100% + 8px); flex-direction: column; gap: 2px;
+    min-width: 220px; padding: 8px; background: var(--card); border: 1px solid var(--borde);
+    border-radius: 18px; box-shadow: 0 12px 30px #5b3a8626; z-index: 60;
+  }
+  .nav.open { display: flex; }
+  .nav a { font-weight: 800; text-decoration: none; padding: 12px 14px; border-radius: 12px; }
+  .nav a:hover, .nav a:focus-visible, .nav a[aria-current="page"] { background: var(--morado-suave); }
+
+  /* Portada */
+  .hero {
+    background: linear-gradient(135deg, var(--rosa), var(--morado));
+    border-radius: 24px; padding: 42px 22px; text-align: center; color: #fff;
+    box-shadow: 0 12px 30px #5b3a8626; margin-top: 14px;
+  }
+  .hero h1 { margin: 0; font-size: clamp(34px, 6vw, 52px); line-height: 1.1; text-shadow: 0 2px 6px #5b3a8640; }
+  .tagline { font-style: italic; font-size: 18px; margin: 8px 0 0; }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 11px 20px;
+    border-radius: 999px; text-decoration: none; font-weight: 800; border: 2px solid transparent; cursor: pointer;
+    font: 800 15px Nunito, sans-serif;
+  }
+  .primary { background: var(--rosa-fuerte); color: #fff; }
+  .primary:hover { background: var(--morado-oscuro); }
+  .secondary { background: #fff; color: var(--morado-oscuro); border-color: var(--morado); }
+
+  /* Tarjetas de navegación */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+  .tile {
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+    background: var(--card); border: 1px solid var(--borde); border-radius: 20px; padding: 22px 12px;
+    text-decoration: none; box-shadow: 0 8px 20px #5b3a8614; transition: transform .2s, box-shadow .2s;
+  }
+  .tile:hover, .tile:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 28px #5b3a8626; }
+  .tile strong { font: 700 19px Fraunces, serif; color: var(--morado-oscuro); }
+  .tile small { color: var(--suave); }
+  .tile .te { font-size: 30px; }
+
+  /* Páginas */
+  main > section { padding: 40px 4px 0; scroll-margin-top: 80px; }
+  .card { background: var(--card); border: 1px solid var(--borde); border-radius: 20px; padding: 28px; box-shadow: 0 12px 30px #5b3a8614; }
+  h2 { font-size: clamp(27px, 4vw, 36px); line-height: 1.15; margin: 0 0 14px; color: var(--morado-oscuro); }
+  h3 { font-size: 21px; margin: 0 0 8px; color: var(--morado-oscuro); }
+  .eyebrow { color: var(--rosa-fuerte); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; margin: 0 0 4px; }
+  .soft { color: var(--suave); }
+  .notice { background: var(--morado-suave); color: var(--suave); border-radius: 12px; padding: 13px; font-size: 14px; }
+
+  /* Catálogo */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; margin-top: 20px; align-items: stretch; }
+  .prod {
+    background: #fff; border: 1.5px solid var(--borde); border-radius: 18px; padding: 16px;
+    display: flex; flex-direction: column; gap: 6px; min-width: 0; height: 100%;
+  }
+  .prod .precio { margin-top: auto; }
+  .prod .qty { align-self: flex-start; }
+  .foto {
+    aspect-ratio: 4/3; border-radius: 12px; background: linear-gradient(135deg, #fde3ef, #e8dcf7);
+    display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px;
+    font-size: 13px; color: var(--morado-oscuro);
+  }
+  .fotos2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .fotos2 img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; background: #fff; }
+  .prod h3 { margin: 6px 0 0; font-size: 18px; }
+  .prod .medida { color: var(--suave); font-size: 14px; margin: 0; }
+  .precio { font-size: 22px; font-weight: 800; color: var(--rosa-fuerte); margin: 8px 0 0; }
+  .prod .btn { width: 100%; margin-top: 8px; }
+
+  .qty { display: inline-flex; align-items: center; border: 1.5px solid var(--borde); border-radius: 999px; background: #fff; }
+  .qty button { width: 44px; height: 44px; border: 0; background: none; font-size: 22px; color: var(--morado-oscuro); cursor: pointer; }
+  .qty output { min-width: 36px; text-align: center; font-weight: 800; }
+
+  /* Carrito y compra */
+  .carritoItem {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #fff;
+    border: 1px solid var(--borde); border-radius: 12px; padding: 12px; font-size: 15px;
+  }
+  .total { font: 800 20px Nunito, sans-serif; margin: 14px 0 6px; text-align: right; }
+  .form { display: flex; flex-direction: column; gap: 13px; margin-top: 16px; }
+  label { display: block; font-size: 14px; font-weight: 800; margin-bottom: 5px; }
+  input, select {
+    width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid var(--borde); border-radius: 12px;
+    background: #fff; color: var(--texto); font: 15px Nunito, sans-serif;
+  }
+  input:focus, select:focus { outline: 3px solid #b79be040; border-color: var(--morado); }
+  .conditional { display: none; border-left: 3px solid var(--morado); padding-left: 14px; }
+  .conditional.active { display: block; }
+  .conditionalTitle { color: var(--morado); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 10px; }
+  .resumen { background: var(--morado-suave); border-radius: 15px; padding: 15px; margin-top: 16px; }
+  .resumen p { margin: 4px 0; font-size: 15px; }
+  .resumen .totalbig { font-size: 22px; font-weight: 800; margin-top: 12px; }
+  .submit { width: 100%; min-height: 50px; border: 0; border-radius: 999px; background: var(--rosa-fuerte); color: #fff; font: 800 15px Nunito, sans-serif; cursor: pointer; margin-top: 6px; }
+  .submit:hover { background: var(--morado-oscuro); }
+  .submit:disabled { opacity: .5; cursor: not-allowed; }
+  .error { background: #fdecea; color: #a33; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 700; margin: 0; }
+  .linkbtn { display: block; margin: 10px auto 0; background: none; border: 0; color: var(--morado-oscuro); font: 800 14px Nunito, sans-serif; text-decoration: underline; cursor: pointer; padding: 8px; }
+
+  /* Listas y preguntas */
+  .info { background: #fff; border: 2px dashed var(--morado); border-radius: 18px; padding: 20px; }
+  .info ul { padding-left: 1.2rem; line-height: 1.7; margin: 0; }
+  .estado { display: grid; gap: 12px; margin-top: 16px; }
+  details { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 14px 16px; margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 800; color: var(--morado-oscuro); }
+  details p { margin: 10px 0 0; color: var(--suave); }
+
+  footer { text-align: center; color: var(--suave); padding: 48px 8px 32px; }
+  .footerBrand { font: 700 22px Fraunces, serif; color: var(--morado-oscuro); }
+  .social { display: flex; gap: 12px; justify-content: center; margin-top: 12px; }
+  .social a {
+    width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1px solid var(--borde);
+    display: grid; place-items: center; text-decoration: none; color: var(--morado-oscuro); font-weight: 800;
+  }
+
+  @media (max-width: 760px) {
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .site { width: calc(100% - 18px); }
+    .card { padding: 20px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="site">
+
+<header class="top"><div class="topin">
+  <a class="brand" href="#inicio"><img src="fotos/logo.png" alt="" class="logo"> Magu Cozy Paper</a>
+  <div class="topr">
+    <a class="iconbtn" href="#inicio">Inicio</a>
+    <a class="iconbtn" id="cartbtn" href="#carrito" aria-label="Mi carrito">Carrito<span class="cartcount" id="cartcount" hidden>0</span></a>
+    <button class="iconbtn burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="nav" id="menu" aria-label="Navegación">
+    <a href="#inicio">Inicio</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#carrito">Mi carrito</a>
+    <a href="#envios">Envíos y entregas</a>
+    <a href="#estado">Estado de mi pedido</a>
+    <a href="#faq">Preguntas</a>
+    <a href="#sobre">Sobre la tienda</a>
+  </nav>
+</div></header>
+
+<main>
+
+<section id="inicio">
+  <div class="hero">
+    <h1>Magu Cozy Paper</h1>
+    <p class="tagline">Perforadoras de estampilla y papelería para journaling, desde Cochabamba</p>
+    <div class="buttons">
+      <a class="btn primary" href="#catalogo">Ver el catálogo</a>
+      <a class="btn secondary" href="#envios">Envíos y entregas</a>
+    </div>
+  </div>
+  <div class="tiles">
+    <a class="tile" href="#catalogo"><span class="te">✂️</span><strong>Catálogo</strong><small>Perforadoras y bordes</small></a>
+    <a class="tile" href="#carrito"><span class="te">🛒</span><strong>Mi carrito</strong><small>Revisa tu pedido</small></a>
+    <a class="tile" href="#envios"><span class="te">📦</span><strong>Envíos y entregas</strong><small>Tiempos y opciones</small></a>
+    <a class="tile" href="#estado"><span class="te">🚚</span><strong>Estado de mi pedido</strong><small>Sigue tu envío</small></a>
+    <a class="tile" href="#faq"><span class="te">💬</span><strong>Preguntas</strong><small>Todo lo que necesitas saber</small></a>
+    <a class="tile" href="#sobre"><span class="te">🌷</span><strong>Sobre la tienda</strong><small>Quiénes somos</small></a>
+  </div>
+</section>
+
+<section id="catalogo" hidden>
+  <div class="card">
+    <p class="eyebrow">Catálogo</p>
+    <h2>Perforadoras de estampilla</h2>
+    <p class="soft">Los precios no incluyen el costo de envío. Si pides a otra ciudad, el envío se confirma por correo antes de cobrar.</p>
+    <p class="notice">🎁 Con cada compra te llevas un sobre con papelitos para practicar y perforar. Si te llevas más de una perforadora, te llegan más papelitos dentro de tu sobre base.</p>
+    <div class="grid">
+
+      <article class="prod">
+        <div class="fotos2"><img src="fotos/km5815-m1-medidas.png" alt="Medidas de la perforadora KM5815 M1: 38 x 31 mm"><img src="fotos/km5815-m1-producto.png" alt="Perforadora Estampas KM5815 M1"></div>
+        <h3>Perforadora Estampas KM5815 (M1)</h3>
+        <p class="medida">Perforadora de estampilla grande, forma rectangular · 38 x 31 mm</p>
+        <div class="precio">Bs 150</div>
+        <div class="qty"><button type="button" data-menos>−</button><output>1</output><button type="button" data-mas>+</button></div>
+        <details><summary>Características y uso</summary>
+          <p><strong>Descripción:</strong> estampa postal rectangular de 38 x 31 mm para dar un acabado vintage y limpio a tus proyectos creativos. Corte uniforme en pocos segundos.</p>
+          <p><strong>Ideal para:</strong> scrapbooking y journaling, tarjetas hechas a mano, etiquetas decorativas y regalos personalizados.</p>
+          <p><strong>Materiales compatibles:</strong> papel bond, cartulina, papel decorativo, papel para scrapbook, papel kraft y papel fotográfico delgado.</p>
+          <p><strong>Nota:</strong> no recomendado para foami, cartón grueso o plástico.</p>
+        </details>
+        <button class="btn primary" type="button" data-add data-id="km5815-m1" data-nombre="Perforadora Estampas KM5815 (M1)" data-precio="150">Agregar al carrito</button>
+      </article>
+
+      <article class="prod">
+        <div class="fotos2"><img src="fotos/km5815-m2-medidas.png" alt="Medidas de la perforadora KM5815 M2: 38 x 38 mm"><img src="fotos/km5815-m2-producto.png" alt="Perforadora Estampas KM5815 M2"></div>
+        <h3>Perforadora Estampas KM5815 (M2)</h3>
+        <p class="medida">Perforadora de estampilla grande, forma cuadrada · 38 x 38 mm</p>
+        <div class="precio">Bs 150</div>
+        <div class="qty"><button type="button" data-menos>−</button><output>1</output><button type="button" data-mas>+</button></div>
+        <details><summary>Características y uso</summary>
+          <p><strong>Descripción:</strong> estampa postal cuadrada de 38 x 38 mm para dar un acabado vintage y limpio a tus proyectos creativos. Corte uniforme en pocos segundos.</p>
+          <p><strong>Ideal para:</strong> scrapbooking y journaling, tarjetas hechas a mano, etiquetas decorativas y regalos personalizados.</p>
+          <p><strong>Materiales compatibles:</strong> papel bond, cartulina, papel decorativo, papel para scrapbook, papel kraft y papel fotográfico delgado.</p>
+          <p><strong>Nota:</strong> no recomendado para foami, cartón grueso o plástico.</p>
+        </details>
+        <button class="btn primary" type="button" data-add data-id="km5815-m2" data-nombre="Perforadora Estampas KM5815 (M2)" data-precio="150">Agregar al carrito</button>
+      </article>
+
+      <article class="prod">
+        <div class="fotos2"><img src="fotos/km5810-m1-medidas.png" alt="Medidas de la perforadora KM5810 M1: 25 x 21 mm"><img src="fotos/km5810-m1-producto.png" alt="Perforadora Estampas KM5810 M1"></div>
+        <h3>Perforadora Estampas KM5810 (M1)</h3>
+        <p class="medida">Perforadora de estampilla pequeña, forma rectangular · 25 x 21 mm</p>
+        <div class="precio">Bs 130</div>
+        <div class="qty"><button type="button" data-menos>−</button><output>1</output><button type="button" data-mas>+</button></div>
+        <details><summary>Características y uso</summary>
+          <p><strong>Descripción:</strong> estampa postal rectangular de 25 x 21 mm, ideal para detalles pequeños. Corte limpio y uniforme.</p>
+          <p><strong>Ideal para:</strong> scrapbooking y journaling, etiquetas pequeñas, tarjetas hechas a mano y detalles para regalos.</p>
+          <p><strong>Materiales compatibles:</strong> papel bond, cartulina, papel decorativo, papel para scrapbook, papel kraft y papel fotográfico delgado.</p>
+          <p><strong>Nota:</strong> no recomendado para foami, cartón grueso o plástico.</p>
+        </details>
+        <button class="btn primary" type="button" data-add data-id="km5810-m1" data-nombre="Perforadora Estampas KM5810 (M1)" data-precio="130">Agregar al carrito</button>
+      </article>
+
+      <article class="prod">
+        <div class="fotos2"><img src="fotos/km5810-m2-medidas.png" alt="Medidas de la perforadora KM5810 M2: 25 x 25 mm"><img src="fotos/km5810-m2-producto.png" alt="Perforadora Estampas KM5810 M2"></div>
+        <h3>Perforadora Estampas KM5810 (M2)</h3>
+        <p class="medida">Perforadora de estampilla pequeña, forma cuadrada · 25 x 25 mm</p>
+        <div class="precio">Bs 130</div>
+        <div class="qty"><button type="button" data-menos>−</button><output>1</output><button type="button" data-mas>+</button></div>
+        <details><summary>Características y uso</summary>
+          <p><strong>Descripción:</strong> estampa postal cuadrada de 25 x 25 mm, ideal para detalles pequeños. Corte limpio y uniforme.</p>
+          <p><strong>Ideal para:</strong> scrapbooking y journaling, etiquetas pequeñas, tarjetas hechas a mano y detalles para regalos.</p>
+          <p><strong>Materiales compatibles:</strong> papel bond, cartulina, papel decorativo, papel para scrapbook, papel kraft y papel fotográfico delgado.</p>
+          <p><strong>Nota:</strong> no recomendado para foami, cartón grueso o plástico.</p>
+        </details>
+        <button class="btn primary" type="button" data-add data-id="km5810-m2" data-nombre="Perforadora Estampas KM5810 (M2)" data-precio="130">Agregar al carrito</button>
+      </article>
+
+      <article class="prod">
+        <div class="fotos2"><img src="fotos/kw-9027-medidas.png" alt="Medidas de la KW-trio No. 9027: borde de 32 mm por pasada"><img src="fotos/kw-9027-producto.png" alt="KW-trio Stamp Border Punch No. 9027"></div>
+        <h3>KW-trio Stamp Border Punch No. 9027</h3>
+        <p class="medida">Perforadora de borde de estampilla · 32 mm de borde por pasada, grosor máximo 2 mm</p>
+        <div class="precio">Bs 210</div>
+        <div class="qty"><button type="button" data-menos>−</button><output>1</output><button type="button" data-mas>+</button></div>
+        <details><summary>Características y uso</summary>
+          <p><strong>Descripción:</strong> perforadora de borde decorativo que deja 32 mm de borde ondulado por pasada, con dientes de 1 mm de altura y 1.5 mm de separación.</p>
+          <p><strong>Ideal para:</strong> bordes de tarjetas, marcos para fotos, separadores de journaling y detalles en papel.</p>
+          <p><strong>Materiales compatibles:</strong> papel de hasta 2 mm de grosor, como cartulina, papel decorativo, papel para scrapbook y papel kraft.</p>
+          <p><strong>Nota:</strong> no recomendado para foami, cartón grueso o plástico.</p>
+        </details>
+        <button class="btn primary" type="button" data-add data-id="kw-9027" data-nombre="KW-trio Stamp Border Punch No. 9027" data-precio="210">Agregar al carrito</button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="carrito" hidden>
+  <div class="card">
+    <p class="eyebrow">Tu pedido</p>
+    <h2>Mi carrito 🛒</h2>
+    <div id="lista" style="display:grid;gap:8px"></div>
+    <p id="vacio" class="notice">Tu carrito está vacío. Agrega productos desde el <a href="#catalogo">catálogo</a>.</p>
+    <p class="total" id="total" hidden></p>
+
+    <form class="form" id="pedido" novalidate>
+      <div id="bloque-datos" hidden style="display:flex;flex-direction:column;gap:13px">
+        <div><label for="nombre">Nombre completo</label><input id="nombre" type="text" placeholder="Tu nombre" autocomplete="name"></div>
+        <div><label for="correo">Tu correo electrónico</label><input id="correo" type="email" placeholder="tucorreo@gmail.com" autocomplete="email" autocapitalize="none"><small class="soft">Te enviamos la confirmación de tu pedido a este correo</small></div>
+        <div><label for="cel">Tu número de celular</label><input id="cel" type="tel" inputmode="tel" placeholder="Ej: 70012345" autocomplete="tel"><small class="soft">Para coordinar la entrega o el envío</small></div>
+      </div>
+
+      <div id="bloque-ubicacion" hidden>
+        <label for="ubicacion">¿Dónde estás?</label>
+        <select id="ubicacion">
+          <option value="">Selecciona una opción</option>
+          <option value="cocha">Vivo en Cochabamba</option>
+          <option value="otro">Vivo en otro departamento</option>
+        </select>
+      </div>
+
+      <div id="bloque-cocha" class="conditional">
+        <p class="conditionalTitle">📍 Si estás en Cochabamba</p>
+        <label for="zona">Método de entrega</label>
+        <select id="zona">
+          <option value="">Selecciona una opción</option>
+          <option value="recojo">Recojo de tu domicilio</option>
+          <option value="paqueteria">Dejar en paquetería</option>
+          <option value="otra">Coordinaré otra forma de envío</option>
+        </select>
+      </div>
+
+      <div id="bloque-otro" class="conditional">
+        <p class="notice" style="margin:0 0 12px">🎁 Si es un regalo, revisa muy bien los datos de envío de quien recibirá el pedido.</p>
+        <p class="conditionalTitle">📦 Si estás fuera de Cochabamba</p>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div><label for="nombre_envio">Nombre completo para el envío</label><input id="nombre_envio" type="text" placeholder="Ej: María Pérez" autocomplete="name"></div>
+          <div><label for="telefono">Teléfono</label><input id="telefono" type="tel" inputmode="tel" placeholder="Ej: 70012345" autocomplete="tel"></div>
+          <div>
+            <label for="transport">Correos Bolivia</label>
+            <select id="transport">
+              <option value="">Selecciona tu ciudad</option>
+              <option value="Santa Cruz">Santa Cruz</option>
+              <option value="La Paz">La Paz</option>
+              <option value="Oruro">Oruro</option>
+              <option value="Tarija">Tarija</option>
+              <option value="Sucre">Sucre</option>
+              <option value="Potosí">Potosí</option>
+              <option value="Trinidad">Trinidad</option>
+              <option value="Cobija">Cobija</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <button class="submit" type="submit" id="btn-ver" disabled>Ver mi pedido</button>
+    </form>
+
+    <div id="pago" class="resumen" hidden aria-live="polite">
+      <h3>Tu pedido 💌</h3>
+      <div id="pago-resumen"></div>
+      <div style="text-align:center;margin:18px 0">
+        <p style="font-weight:800;margin:0 0 8px">Paga con QR (Banco FIE)</p>
+        <p id="pago-monto" style="font-weight:800;font-size:18px;margin:0 0 10px"></p>
+        <img src="qr-bancofie.jpeg" alt="QR de pago Banco FIE a nombre de Maribel Pinto Rodríguez" style="width:min(280px,100%);height:auto;border:1px solid var(--borde);border-radius:16px;background:#fff;padding:10px">
+      </div>
+      <ol>
+        <li>Escanea el QR con la app de tu banco e ingresa el monto exacto.</li>
+        <li>Sube aquí abajo tu captura o PDF del comprobante.</li>
+        <li>Toca «Subir pago y continuar». Te enviamos la confirmación por correo.</li>
+      </ol>
+      <div style="margin:16px 0 0">
+        <label for="comprobante" style="font-weight:800;display:block;margin-bottom:6px">📎 Sube tu comprobante de pago</label>
+        <input type="file" id="comprobante" accept="image/*,application/pdf" style="width:100%">
+        <p class="soft" style="font-size:14px;margin:6px 0 0">Captura de pantalla o foto (JPG/PNG) o PDF. Máximo 5 MB.</p>
+      </div>
+      <p id="comp-error" class="error" role="alert" hidden></p>
+      <button class="submit" type="button" id="btn-correo" disabled>Subir pago y continuar</button>
+      <p id="pago-ok" class="notice" style="margin-top:12px" hidden></p>
+      <p style="text-align:center;margin:14px 0 0"><a href="#" id="btn-mail" style="font-weight:800">Prefiero enviarlo por correo</a></p>
+      <button class="linkbtn" type="button" id="pago-editar">← Editar mi pedido</button>
+    </div>
+  </div>
+</section>
+
+<section id="envios" hidden>
+  <div class="card">
+    <p class="eyebrow">Envíos y entregas</p>
+    <h2>Envíos y entregas</h2>
+    <div class="info">
+      <ul>
+        <li><strong>Tiempo de envío:</strong> tu pedido sale de 2 a 5 días hábiles.</li>
+        <li><strong>Cochabamba:</strong> recojo de tu domicilio, dejamos el pedido en paquetería o coordinamos otra forma de envío.</li>
+        <li><strong>Otros departamentos:</strong> envío por Correos de Bolivia, con guía de rastreo.</li>
+        <li>El costo de envío se confirma antes de cobrar.</li>
+        <li>Los pedidos se confirman por correo electrónico.</li>
+      </ul>
+    </div>
+    <p style="margin:18px 0 0">¿Ya hiciste tu pedido? Revisa cómo va en <a href="#estado"><strong>Estado de mi pedido</strong></a>.</p>
+  </div>
+</section>
+
+<section id="estado" hidden>
+  <div class="card">
+    <p class="eyebrow">Seguimiento</p>
+    <h2>Estado de mi pedido 🚚</h2>
+    <p class="soft">Tu pedido sale en un plazo de 2 a 5 días hábiles desde la confirmación del pago. Para envíos a otros departamentos, usa el número de guía que te enviamos por correo.</p>
+    <div class="estado">
+      <a class="btn primary" href="https://correos.gob.bo/" target="_blank" rel="noopener">Ir a Correos de Bolivia para rastrear mi envío</a>
+      <a class="btn secondary" href="mailto:craftermagupinto@gmail.com?subject=Estado%20de%20mi%20pedido">Preguntar por mi pedido por correo</a>
+    </div>
+    <p class="notice" style="margin-top:16px">Si tu pedido es para recojo o paquetería en Cochabamba, te avisamos por correo cuando esté listo.</p>
+  </div>
+</section>
+
+<section id="faq" hidden>
+  <div class="card">
+    <p class="eyebrow">Preguntas frecuentes</p>
+    <h2>Todo lo que necesitas saber</h2>
+    <details>
+      <summary>¿Cómo hago un pedido?</summary>
+      <p>Agrega tus productos al carrito, completa tus datos y pulsa "Ver mi pedido". Después envía el pedido por correo electrónico y te confirmo disponibilidad, total y envío.</p>
+    </details>
+    <details>
+      <summary>¿Qué tamaño de papel puedo perforar?</summary>
+      <p>Las perforadoras de estampilla sirven para cartulina y papel delgado. La KW-trio acepta hasta 2 mm de grosor, pero no sirve para cartón grueso.</p>
+    </details>
+    <details>
+      <summary>¿Cuál es la diferencia entre M1 y M2?</summary>
+      <p>Son tamaños y formas distintas de estampa, con códigos diferentes. Revisa la descripción de cada producto antes de pedir.</p>
+    </details>
+    <details>
+      <summary>¿Cuándo llega mi pedido?</summary>
+      <p>Tu pedido sale de 2 a 5 días hábiles. Te avisamos por correo cuando esté en camino.</p>
+    </details>
+    <details>
+      <summary>¿Cómo sigo mi envío?</summary>
+      <p>Si tu pedido va por Correos de Bolivia, usa el número de guía en la sección <a href="#estado">Estado de mi pedido</a>.</p>
+    </details>
+    <details>
+      <summary>¿Qué trae el sobre de regalo?</summary>
+      <p>Papelitos de práctica para perforar y probar tus perforadoras antes de usarlas en tus proyectos. Va incluido con cada compra. Si te llevas más de una perforadora, te llegan más papelitos dentro de tu sobre base.</p>
+    </details>
+  </div>
+</section>
+
+<section id="sobre" hidden>
+  <div class="card">
+    <p class="eyebrow">Sobre la tienda</p>
+    <h2>Magu Cozy Paper</h2>
+    <p>Magu Cozy Paper es una papelería online pensada para journaling y para quienes disfrutan decorar sus cuadernos con detalles bonitos y útiles.</p>
+    <p>Trabajamos desde Cochabamba y enviamos por correo a otras ciudades de Bolivia.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <img src="fotos/logo.png" alt="Logo de Magu Cozy Paper" class="logo logo-footer">
+  <div class="footerBrand">Magu Cozy Paper</div>
+  <div>Perforadoras de estampilla y papelería para journaling · Cochabamba, Bolivia</div>
+  <p>Contacto: <a href="mailto:craftermagupinto@gmail.com">craftermagupinto@gmail.com</a></p>
+  <p class="soft" style="margin:4px 0 0">by Magu Pinto</p>
+  <p class="soft" style="margin:10px 0 0">Encuéntranos en TikTok e Instagram como <strong>@magupinto</strong></p>
+  <div class="social">
+    <a href="https://www.tiktok.com/@magupinto" target="_blank" rel="noopener" aria-label="TikTok @magupinto">TT</a>
+    <a href="https://www.instagram.com/magupinto" target="_blank" rel="noopener" aria-label="Instagram @magupinto">IG</a>
+  </div>
+</footer>
+
+</div>
+
+<script>
+  // Menú
+  const burger = document.getElementById("burger");
+  const menu = document.getElementById("menu");
+  function cerrarMenu() { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
+  burger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const abierto = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", abierto ? "true" : "false");
+  });
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", cerrarMenu));
+  document.addEventListener("click", (e) => { if (!menu.contains(e.target)) cerrarMenu(); });
+
+  // Páginas por hash
+  const PAGINAS = ["inicio", "catalogo", "carrito", "envios", "estado", "faq", "sobre"];
+  function mostrar() {
+    const id = (location.hash || "#inicio").slice(1);
+    const pag = PAGINAS.includes(id) ? id : "inicio";
+    document.querySelectorAll("main > section").forEach(sec => { sec.hidden = sec.id !== pag; });
+    document.querySelectorAll("#menu a").forEach(a => {
+      if (a.getAttribute("href") === "#" + pag) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", mostrar);
+  mostrar();
+
+  // Carrito
+  const carrito = [];
+  const fmt = n => "Bs " + n.toFixed(0);
+  const $ = id => document.getElementById(id);
+
+  function actualizarCarrito() {
+    const lista = $("lista");
+    lista.innerHTML = "";
+    let total = 0, cantidad = 0;
+    carrito.forEach((item, i) => {
+      total += item.precio * item.cantidad;
+      cantidad += item.cantidad;
+      const div = document.createElement("div");
+      div.className = "carritoItem";
+      div.innerHTML = `<span>${item.cantidad} × ${item.nombre}</span><span>${fmt(item.precio * item.cantidad)} <button type="button" data-quitar="${i}" style="border:0;background:none;color:#e75c9a;font-weight:800;cursor:pointer">Quitar</button></span>`;
+      lista.appendChild(div);
+    });
+    const hay = carrito.length > 0;
+    $("vacio").hidden = hay;
+    $("total").hidden = !hay;
+    $("total").textContent = "Total: " + fmt(total) + " (sin envío)";
+    $("bloque-datos").hidden = !hay;
+    $("bloque-ubicacion").hidden = !hay;
+    $("btn-ver").disabled = !hay;
+    const c = $("cartcount");
+    c.hidden = cantidad === 0;
+    c.textContent = cantidad;
+  }
+
+  // Cantidades y agregar
+  document.querySelectorAll(".prod").forEach(card => {
+    const out = card.querySelector("output");
+    card.querySelector("[data-mas]").addEventListener("click", () => out.textContent = +out.textContent + 1);
+    card.querySelector("[data-menos]").addEventListener("click", () => out.textContent = Math.max(1, +out.textContent - 1));
+    card.querySelector("[data-add]").addEventListener("click", (e) => {
+      const b = e.currentTarget;
+      const cant = +out.textContent;
+      const existente = carrito.find(i => i.id === b.dataset.id);
+      if (existente) existente.cantidad += cant;
+      else carrito.push({ id: b.dataset.id, nombre: b.dataset.nombre, precio: +b.dataset.precio, cantidad: cant });
+      out.textContent = "1";
+      actualizarCarrito();
+    });
+  });
+
+  $("lista").addEventListener("click", (e) => {
+    const i = e.target.dataset.quitar;
+    if (i !== undefined) { carrito.splice(+i, 1); actualizarCarrito(); }
+  });
+
+  // Mostrar bloques según ubicación
+  $("ubicacion").addEventListener("change", () => {
+    const v = $("ubicacion").value;
+    $("bloque-cocha").classList.toggle("active", v === "cocha");
+    $("bloque-otro").classList.toggle("active", v === "otro");
+  });
+
+  // Ver mi pedido: valida y muestra el resumen
+  let pedidoTexto = "";
+  let pedidoDatos = null;
+  function mostrarError(msg) {
+    const err = $("form-error");
+    err.textContent = msg;
+    err.hidden = false;
+  }
+
+  $("pedido").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ub = $("ubicacion").value;
+    const nombre = $("nombre").value.trim();
+    const correo = $("correo").value.trim();
+    const cel = $("cel").value.trim();
+    let envio = [];
+
+    if (!nombre || !correo || !cel) return mostrarError("Completa tu nombre, correo y celular.");
+    if (!ub) return mostrarError("Selecciona dónde estás.");
+
+    if (ub === "cocha") {
+      const zona = $("zona").value;
+      if (!zona) return mostrarError("Selecciona un método de entrega en Cochabamba.");
+      const etiquetas = { recojo: "Recojo de tu domicilio", paqueteria: "Dejar en paquetería", otra: "Coordinaré otra forma de envío" };
+      envio = ["Entrega en Cochabamba: " + etiquetas[zona]];
+    } else {
+      const nEnvio = $("nombre_envio").value.trim();
+      const tel = $("telefono").value.trim();
+      const ciudad = $("transport").value;
+      if (!nEnvio || !tel || !ciudad) return mostrarError("Completa el nombre, teléfono y ciudad para el envío.");
+      envio = ["Envío por Correos de Bolivia a " + ciudad, "Nombre para el envío: " + nEnvio, "Teléfono: " + tel];
+    }
+
+    $("form-error").hidden = true;
+    let total = 0;
+    const lineas = carrito.map(i => { total += i.precio * i.cantidad; return `• ${i.cantidad} x ${i.nombre} - ${fmt(i.precio * i.cantidad)}`; });
+    pedidoTexto = [
+      "Hola, quiero hacer un pedido en Magu Cozy Paper:",
+      ...lineas,
+      "Total (sin envío): " + fmt(total),
+      "",
+      "Nombre: " + nombre,
+      "Correo: " + correo,
+      "Celular: " + cel,
+      ...envio
+    ].join("\n");
+
+    pedidoDatos = {
+      nombre, correo, cel,
+      entrega: ub === "cocha" ? "Entrega en Cochabamba" : "Envío a otra ciudad",
+      destino: ub === "cocha" ? "Cochabamba" : $("transport").value,
+      envio: envio.join(" | "),
+      productos: carrito.map(i => `${i.cantidad} x ${i.nombre}`).join(", "),
+      total
+    };
+
+    $("pago-resumen").innerHTML =
+      carrito.map(i => `<p>${i.cantidad} × ${i.nombre}: ${fmt(i.precio * i.cantidad)}</p>`).join("") +
+      `<p class="totalbig">Total: ${fmt(total)} (sin envío)</p>` +
+      `<p>${envio.join("<br>")}</p>`;
+
+    $("pago-monto").textContent = "Monto a pagar: " + fmt(total) + " (sin envío)";
+    $("pedido").hidden = true;
+    $("pago").hidden = false;
+    $("pago").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("pago-editar").addEventListener("click", () => {
+    $("pago").hidden = true;
+    $("pedido").hidden = false;
+  });
+
+  // Alternativa: enviar el pedido por correo con el texto ya armado
+  $("btn-mail").addEventListener("click", (e) => {
+    e.preventDefault();
+    window.location.href = "mailto:craftermagupinto@gmail.com?subject=" + encodeURIComponent("Pedido Magu Cozy Paper") + "&body=" + encodeURIComponent(pedidoTexto);
+  });
+
+  // Subir comprobante: límite de 5 MB y activar el botón
+  const LIMITE_BYTES = 5 * 1024 * 1024;
+  $("comprobante").addEventListener("change", () => {
+    const f = $("comprobante").files[0];
+    $("comp-error").hidden = true;
+    if (f && f.size > LIMITE_BYTES) {
+      $("comp-error").textContent = "El archivo pesa más de 5 MB. Envía una foto más liviana o un PDF más pequeño.";
+      $("comp-error").hidden = false;
+      $("comprobante").value = "";
+    }
+    $("btn-correo").disabled = !$("comprobante").files.length;
+  });
+
+  // Pega aquí la URL de la implementación "Cualquiera" de Apps Script (termina en /exec)
+  const ENDPOINT_PEDIDOS = "URL-DE-APPS-SCRIPT-CONSULTA";
+
+  function leerComoBase64(file) {
+    return new Promise((ok, fail) => {
+      const r = new FileReader();
+      r.onload = () => ok(String(r.result).split(",")[1]);
+      r.onerror = fail;
+      r.readAsDataURL(file);
+    });
+  }
+
+  // Enviar pedido + comprobante a la hoja "Pedidos"
+  $("btn-correo").addEventListener("click", async () => {
+    const file = $("comprobante").files[0];
+    if (!file || !pedidoDatos) return;
+    const btn = $("btn-correo");
+    btn.disabled = true;
+    btn.textContent = "Enviando...";
+    try {
+      const data = await leerComoBase64(file);
+      // no-cors: Apps Script no devuelve encabezados que el navegador pueda leer; el envío sí llega
+      await fetch(ENDPOINT_PEDIDOS, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ pedido: pedidoDatos, comprobante: { nombre: file.name, tipo: file.type, data } })
+      });
+      $("pago-ok").textContent = "¡Gracias! Recibimos tu pedido y tu comprobante. Los pedidos se confirman por correo electrónico, por favor revisa tu bandeja de spam.";
+      $("pago-ok").hidden = false;
+      btn.hidden = true;
+      $("comprobante").disabled = true;
+    } catch (err) {
+      $("comp-error").textContent = "No pudimos enviar el pedido. Revisa tu conexión e inténtalo de nuevo.";
+      $("comp-error").hidden = false;
+      btn.disabled = false;
+      btn.textContent = "Enviar pedido y comprobante";
+    }
+  });
+</script>
+</body>
+</html>

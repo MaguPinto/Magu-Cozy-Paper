@@ -231,7 +231,7 @@
   <div class="card">
     <p class="eyebrow">Catálogo</p>
     <h2>Perforadoras de estampilla</h2>
-    <p class="soft">Los precios no incluyen el costo de envío. Si pides a otra ciudad, el envío se confirma por correo antes de cobrar.</p>
+    <p class="soft">Los precios no incluyen el costo de envío. Si pides a otra ciudad, el envío se confirma por correo antes de cobrar. Toca cada foto para ver la siguiente.</p>
     <p class="notice">🎁 Con cada compra te llevas un sobre con papelitos para practicar y perforar. Si te llevas más de una perforadora, te llegan más papelitos dentro de tu sobre base.</p>
     <div class="grid">
 
@@ -548,7 +548,17 @@
   }
 
   // Cantidades y agregar
-  document.querySelectorAll(".prod").forEach(card => {
+  // Tocar la foto pasa a la siguiente (y vuelve a la primera)
+document.querySelectorAll(".fotos2").forEach(box => {
+  box.style.cursor = "pointer";
+  box.addEventListener("click", () => {
+    const ancho = box.clientWidth + 8;
+    const siguiente = box.scrollLeft < ancho / 2 ? ancho : 0;
+    box.scrollTo({ left: siguiente, behavior: "smooth" });
+  });
+});
+
+document.querySelectorAll(".prod").forEach(card => {
     const out = card.querySelector("output");
     card.querySelector("[data-mas]").addEventListener("click", () => out.textContent = +out.textContent + 1);
     card.querySelector("[data-menos]").addEventListener("click", () => out.textContent = Math.max(1, +out.textContent - 1));

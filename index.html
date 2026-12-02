@@ -231,7 +231,6 @@
   <div class="card">
     <p class="eyebrow">Catálogo</p>
     <h2>Perforadoras de estampilla</h2>
-    <p class="soft">Los precios no incluyen el costo de envío. Si pides a otra ciudad, el envío se confirma por correo antes de cobrar. Toca cada foto para ver la siguiente.</p>
     <p class="notice">🎁 Con cada compra te llevas un sobre con papelitos para practicar y perforar. Si te llevas más de una perforadora, te llegan más papelitos dentro de tu sobre base.</p>
     <div class="grid">
 
@@ -527,6 +526,13 @@
   // Carrito
   const carrito = [];
   const fmt = n => "Bs " + n.toFixed(0);
+  const COSTO_ENVIO_OTRA_CIUDAD = 20;   // se suma solo si la clienta elige "Vivo en otro departamento"
+  function textoTotal(subtotal) {
+    if ($("ubicacion").value === "otro") {
+      return "Envío a otra ciudad: " + fmt(COSTO_ENVIO_OTRA_CIUDAD) + " · Total: " + fmt(subtotal + COSTO_ENVIO_OTRA_CIUDAD);
+    }
+    return "Total: " + fmt(subtotal);
+  }
   const $ = id => document.getElementById(id);
 
   function actualizarCarrito() {
@@ -544,7 +550,7 @@
     const hay = carrito.length > 0;
     $("vacio").hidden = hay;
     $("total").hidden = !hay;
-    $("total").textContent = "Total: " + fmt(total) + " (sin envío)";
+    $("total").textContent = textoTotal(total);
     $("bloque-datos").hidden = !hay;
     $("bloque-ubicacion").hidden = !hay;
     $("btn-ver").disabled = !hay;
@@ -589,6 +595,7 @@ document.querySelectorAll(".prod").forEach(card => {
     const v = $("ubicacion").value;
     $("bloque-cocha").classList.toggle("active", v === "cocha");
     $("bloque-otro").classList.toggle("active", v === "otro");
+    actualizarCarrito();
   });
 
   // Ver mi pedido: valida y muestra el resumen
@@ -627,10 +634,13 @@ document.querySelectorAll(".prod").forEach(card => {
     $("form-error").hidden = true;
     let total = 0;
     const lineas = carrito.map(i => { total += i.precio * i.cantidad; return `• ${i.cantidad} x ${i.nombre} - ${fmt(i.precio * i.cantidad)}`; });
+    const costoEnvio = ub === "otro" ? COSTO_ENVIO_OTRA_CIUDAD : 0;
+    const totalFinal = total + costoEnvio;
     pedidoTexto = [
       "Hola, quiero hacer un pedido en Magu Cozy Paper:",
       ...lineas,
-      "Total (sin envío): " + fmt(total),
+      ...(costoEnvio ? ["Envío a otra ciudad: " + fmt(costoEnvio)] : []),
+      "Total: " + fmt(totalFinal),
       "",
       "Nombre: " + nombre,
       "Correo: " + correo,
@@ -645,15 +655,16 @@ document.querySelectorAll(".prod").forEach(card => {
       envio: envio.join(" | "),
       productos: carrito.map(i => `${i.cantidad} x ${i.nombre}`).join(", "),
       items: carrito.map(i => ({ clave: i.id, cantidad: i.cantidad, etiqueta: i.nombre })),
-      total
+      total: totalFinal
     };
 
     $("pago-resumen").innerHTML =
       carrito.map(i => `<p>${i.cantidad} × ${i.nombre}: ${fmt(i.precio * i.cantidad)}</p>`).join("") +
-      `<p class="totalbig">Total: ${fmt(total)} (sin envío)</p>` +
+      (costoEnvio ? `<p>Envío a otra ciudad: ${fmt(costoEnvio)}</p>` : "") +
+      `<p class="totalbig">Total: ${fmt(totalFinal)}</p>` +
       `<p>${envio.join("<br>")}</p>`;
 
-    $("pago-monto").textContent = "Monto a pagar: " + fmt(total) + " (sin envío)";
+    $("pago-monto").textContent = "Monto a pagar: " + fmt(totalFinal);
     $("pedido").hidden = true;
     $("pago").hidden = false;
     $("pago").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -698,8 +709,8 @@ document.querySelectorAll(".prod").forEach(card => {
         const tarjeta = b.closest(".prod");
         if (s.precio) {
           b.dataset.precio = s.precio;
-          tarjeta.querySelector(".precio").innerHTML = s.descuento > 0
-            ? `<s style="font-size:16px;font-weight:400;color:#7a6a8c">Bs ${s.precioBase}</s> Bs ${s.precio} <small style="font-size:13px">−${s.descuento}%</small>`
+          tarjeta.querySelector(".precio").innerHTML = s.precio < s.precioBase
+            ? `<s style="font-size:16px;font-weight:400;color:#7a6a8c">Bs ${s.precioBase}</s> Bs ${s.precio}`
             : "Bs " + s.precio;
         }
         const aviso = document.createElement("p");

@@ -326,6 +326,7 @@
         <div><label for="nombre">Nombre completo</label><input id="nombre" type="text" placeholder="Tu nombre" autocomplete="name"></div>
         <div><label for="correo">Tu correo electrónico</label><input id="correo" type="email" placeholder="tucorreo@gmail.com" autocomplete="email" autocapitalize="none"><small class="soft">Te enviamos la confirmación de tu pedido a este correo</small></div>
         <div><label for="cel">Tu número de celular</label><input id="cel" type="tel" inputmode="tel" placeholder="Ej: 70012345" autocomplete="tel"><small class="soft">Para coordinar la entrega o el envío</small></div>
+        <div><label for="promo">¿Tienes un código de descuento? (opcional)</label><div style="display:flex;gap:8px"><input id="promo" type="text" placeholder="Ej: MARIA10" autocapitalize="characters"><button type="button" class="iconbtn" id="btn-promo" style="min-height:46px">Aplicar</button></div><small id="promo-msg" class="soft"></small></div>
       </div>
 
       <div id="bloque-ubicacion" hidden>
@@ -349,11 +350,9 @@
       </div>
 
       <div id="bloque-otro" class="conditional">
-        <p class="notice" style="margin:0 0 12px">🎁 Si es un regalo, revisa muy bien los datos de envío de quien recibirá el pedido.</p>
+        <p class="notice" style="margin:0 0 12px">🎁 Si es un regalo, pon arriba el nombre y celular de quien recibirá el pedido.</p>
         <p class="conditionalTitle">📦 Si estás fuera de Cochabamba</p>
         <div style="display:flex;flex-direction:column;gap:12px">
-          <div><label for="nombre_envio">Nombre completo para el envío</label><input id="nombre_envio" type="text" placeholder="Ej: María Pérez" autocomplete="name"></div>
-          <div><label for="telefono">Teléfono</label><input id="telefono" type="tel" inputmode="tel" placeholder="Ej: 70012345" autocomplete="tel"></div>
           <div>
             <label for="transport">Correos Bolivia</label>
             <select id="transport">
@@ -527,11 +526,17 @@
   const carrito = [];
   const fmt = n => "Bs " + n.toFixed(0);
   const COSTO_ENVIO_OTRA_CIUDAD = 20;   // se suma solo si la clienta elige "Vivo en otro departamento"
+  let promoActiva = null;   // { codigo, descuento } solo si el código es válido
+  function descuentoPromo(subtotal) {
+    return promoActiva ? Math.round(subtotal * promoActiva.descuento / 100) : 0;
+  }
   function textoTotal(subtotal) {
-    if ($("ubicacion").value === "otro") {
-      return "Envío a otra ciudad: " + fmt(COSTO_ENVIO_OTRA_CIUDAD) + " · Total: " + fmt(subtotal + COSTO_ENVIO_OTRA_CIUDAD);
-    }
-    return "Total: " + fmt(subtotal);
+    const desc = descuentoPromo(subtotal);
+    const envio = $("ubicacion").value === "otro" ? COSTO_ENVIO_OTRA_CIUDAD : 0;
+    let txt = "";
+    if (desc) txt += "Descuento " + promoActiva.codigo + ": −" + fmt(desc) + " · ";
+    if (envio) txt += "Envío a otra ciudad: " + fmt(envio) + " · ";
+    return txt + "Total: " + fmt(subtotal - desc + envio);
   }
   const $ = id => document.getElementById(id);
 
@@ -598,6 +603,33 @@ document.querySelectorAll(".prod").forEach(card => {
     actualizarCarrito();
   });
 
+  // Código promocional: se revisa en la hoja "Promos"
+  $("btn-promo").addEventListener("click", async () => {
+    const codigo = $("promo").value.trim().toUpperCase();
+    const msg = $("promo-msg");
+    promoActiva = null;
+    if (!codigo) { msg.textContent = ""; actualizarCarrito(); return; }
+    msg.textContent = "Revisando el código...";
+    try {
+      const r = await fetch(ENDPOINT_PEDIDOS + "?accion=promo&codigo=" + encodeURIComponent(codigo));
+      const res = await r.json();
+      if (!res.ok) {
+        msg.textContent = res.error;
+      } else {
+        promoActiva = { codigo: res.codigo, descuento: res.descuento };
+        msg.textContent = res.descuento > 0 ? "¡Código aplicado! " + res.descuento + "% de descuento" : "Código aplicado";
+      }
+    } catch (_) {
+      msg.textContent = "No pudimos revisar el código. Inténtalo de nuevo.";
+    }
+    actualizarCarrito();
+  });
+  $("promo").addEventListener("input", () => {
+    promoActiva = null;
+    $("promo-msg").textContent = "";
+    actualizarCarrito();
+  });
+
   // Ver mi pedido: valida y muestra el resumen
   let pedidoTexto = "";
   let pedidoDatos = null;
@@ -624,21 +656,21 @@ document.querySelectorAll(".prod").forEach(card => {
       const etiquetas = { recojo: "Recojo de tu domicilio", paqueteria: "Dejar en paquetería", otra: "Coordinaré otra forma de envío" };
       envio = ["Entrega en Cochabamba: " + etiquetas[zona]];
     } else {
-      const nEnvio = $("nombre_envio").value.trim();
-      const tel = $("telefono").value.trim();
       const ciudad = $("transport").value;
-      if (!nEnvio || !tel || !ciudad) return mostrarError("Completa el nombre, teléfono y ciudad para el envío.");
-      envio = ["Envío por Correos de Bolivia a " + ciudad, "Nombre para el envío: " + nEnvio, "Teléfono: " + tel];
+      if (!ciudad) return mostrarError("Selecciona tu ciudad para el envío por Correos.");
+      envio = ["Envío por Correos de Bolivia a " + ciudad];
     }
 
     $("form-error").hidden = true;
     let total = 0;
     const lineas = carrito.map(i => { total += i.precio * i.cantidad; return `• ${i.cantidad} x ${i.nombre} - ${fmt(i.precio * i.cantidad)}`; });
     const costoEnvio = ub === "otro" ? COSTO_ENVIO_OTRA_CIUDAD : 0;
-    const totalFinal = total + costoEnvio;
+    const descuento = descuentoPromo(total);
+    const totalFinal = total - descuento + costoEnvio;
     pedidoTexto = [
       "Hola, quiero hacer un pedido en Magu Cozy Paper:",
       ...lineas,
+      ...(descuento ? ["Descuento " + promoActiva.codigo + ": −" + fmt(descuento)] : []),
       ...(costoEnvio ? ["Envío a otra ciudad: " + fmt(costoEnvio)] : []),
       "Total: " + fmt(totalFinal),
       "",
@@ -655,11 +687,13 @@ document.querySelectorAll(".prod").forEach(card => {
       envio: envio.join(" | "),
       productos: carrito.map(i => `${i.cantidad} x ${i.nombre}`).join(", "),
       items: carrito.map(i => ({ clave: i.id, cantidad: i.cantidad, etiqueta: i.nombre })),
+      codigo: promoActiva ? promoActiva.codigo : "",
       total: totalFinal
     };
 
     $("pago-resumen").innerHTML =
       carrito.map(i => `<p>${i.cantidad} × ${i.nombre}: ${fmt(i.precio * i.cantidad)}</p>`).join("") +
+      (descuento ? `<p>Descuento ${promoActiva.codigo}: −${fmt(descuento)}</p>` : "") +
       (costoEnvio ? `<p>Envío a otra ciudad: ${fmt(costoEnvio)}</p>` : "") +
       `<p class="totalbig">Total: ${fmt(totalFinal)}</p>` +
       `<p>${envio.join("<br>")}</p>`;

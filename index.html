@@ -422,7 +422,7 @@
   <div class="card">
     <p class="eyebrow">Seguimiento</p>
     <h2>Estado de mi pedido 🚚</h2>
-    <p class="soft">Escribe el celular que usaste al hacer tu pedido y verás su estado. Tu pedido sale en un plazo de 2 a 5 días hábiles desde la confirmación del pago.</p>
+    <p class="soft">Escribe el celular que usaste al hacer tu pedido y verás su estado. Tu pedido sale en un plazo de 2 a 5 días hábiles desde la confirmación del pago. Si no ves nuestros correos, revisa tu carpeta de spam.</p>
     <form class="form" id="form-estado" novalidate>
       <div><label for="est-cel">Tu número de celular</label><input id="est-cel" type="tel" inputmode="tel" placeholder="Ej: 70012345" autocomplete="tel"></div>
       <button class="submit" type="submit" id="btn-estado">Ver mi estado</button>
@@ -431,7 +431,7 @@
     <div id="est-lista" class="estado"></div>
     <div class="estado">
       <a class="btn secondary" href="https://correos.gob.bo/" target="_blank" rel="noopener">Ir a Correos de Bolivia para rastrear mi envío</a>
-      <a class="btn secondary" href="mailto:craftermagupinto@gmail.com?subject=Estado%20de%20mi%20pedido">Preguntar por mi pedido por correo</a>
+      <a class="btn secondary" href="https://mail.google.com/mail/?view=cm&fs=1&to=craftermagupinto@gmail.com&su=Estado%20de%20mi%20pedido" target="_blank" rel="noopener">Preguntar por mi pedido por correo</a>
     </div>
     <p class="notice" style="margin-top:16px">Si tu pedido es para recojo o paquetería en Cochabamba, te avisamos por correo cuando esté listo.</p>
   </div>
@@ -527,6 +527,8 @@
   const fmt = n => "Bs " + n.toFixed(0);
   const COSTO_ENVIO_OTRA_CIUDAD = 20;   // se suma solo si la clienta elige "Vivo en otro departamento"
   let promoActiva = null;   // { codigo, descuento } solo si el código es válido
+  // Con código, el descuento va sobre el precio original; sin código, el precio vigente (live si aplica)
+  function precioItem(i) { return promoActiva ? i.base : i.precio; }
   function descuentoPromo(subtotal) {
     return promoActiva ? Math.round(subtotal * promoActiva.descuento / 100) : 0;
   }
@@ -545,11 +547,11 @@
     lista.innerHTML = "";
     let total = 0, cantidad = 0;
     carrito.forEach((item, i) => {
-      total += item.precio * item.cantidad;
+      total += precioItem(item) * item.cantidad;
       cantidad += item.cantidad;
       const div = document.createElement("div");
       div.className = "carritoItem";
-      div.innerHTML = `<span>${item.cantidad} × ${item.nombre}</span><span>${fmt(item.precio * item.cantidad)} <button type="button" data-quitar="${i}" style="border:0;background:none;color:#e75c9a;font-weight:800;cursor:pointer">Quitar</button></span>`;
+      div.innerHTML = `<span>${item.cantidad} × ${item.nombre}</span><span>${fmt(precioItem(item) * item.cantidad)} <button type="button" data-quitar="${i}" style="border:0;background:none;color:#e75c9a;font-weight:800;cursor:pointer">Quitar</button></span>`;
       lista.appendChild(div);
     });
     const hay = carrito.length > 0;
@@ -584,7 +586,7 @@ document.querySelectorAll(".prod").forEach(card => {
       const cant = +out.textContent;
       const existente = carrito.find(i => i.id === b.dataset.id);
       if (existente) existente.cantidad += cant;
-      else carrito.push({ id: b.dataset.id, nombre: b.dataset.nombre, precio: +b.dataset.precio, cantidad: cant });
+      else carrito.push({ id: b.dataset.id, nombre: b.dataset.nombre, precio: +b.dataset.precio, base: +b.dataset.base || +b.dataset.precio, cantidad: cant });
       out.textContent = "1";
       actualizarCarrito();
     });
@@ -663,7 +665,7 @@ document.querySelectorAll(".prod").forEach(card => {
 
     $("form-error").hidden = true;
     let total = 0;
-    const lineas = carrito.map(i => { total += i.precio * i.cantidad; return `• ${i.cantidad} x ${i.nombre} - ${fmt(i.precio * i.cantidad)}`; });
+    const lineas = carrito.map(i => { total += precioItem(i) * i.cantidad; return `• ${i.cantidad} x ${i.nombre} - ${fmt(precioItem(i) * i.cantidad)}`; });
     const costoEnvio = ub === "otro" ? COSTO_ENVIO_OTRA_CIUDAD : 0;
     const descuento = descuentoPromo(total);
     const totalFinal = total - descuento + costoEnvio;
@@ -692,7 +694,7 @@ document.querySelectorAll(".prod").forEach(card => {
     };
 
     $("pago-resumen").innerHTML =
-      carrito.map(i => `<p>${i.cantidad} × ${i.nombre}: ${fmt(i.precio * i.cantidad)}</p>`).join("") +
+      carrito.map(i => `<p>${i.cantidad} × ${i.nombre}: ${fmt(precioItem(i) * i.cantidad)}</p>`).join("") +
       (descuento ? `<p>Descuento ${promoActiva.codigo}: −${fmt(descuento)}</p>` : "") +
       (costoEnvio ? `<p>Envío a otra ciudad: ${fmt(costoEnvio)}</p>` : "") +
       `<p class="totalbig">Total: ${fmt(totalFinal)}</p>` +
@@ -712,7 +714,7 @@ document.querySelectorAll(".prod").forEach(card => {
   // Alternativa: enviar el pedido por correo con el texto ya armado
   $("btn-mail").addEventListener("click", (e) => {
     e.preventDefault();
-    window.location.href = "mailto:craftermagupinto@gmail.com?subject=" + encodeURIComponent("Pedido Magu Cozy Paper") + "&body=" + encodeURIComponent(pedidoTexto);
+    window.open("https://mail.google.com/mail/?view=cm&fs=1&to=craftermagupinto@gmail.com&su=" + encodeURIComponent("Pedido Magu Cozy Paper") + "&body=" + encodeURIComponent(pedidoTexto), "_blank", "noopener");
   });
 
   // Subir comprobante: límite de 5 MB y activar el botón
@@ -743,6 +745,7 @@ document.querySelectorAll(".prod").forEach(card => {
         const tarjeta = b.closest(".prod");
         if (s.precio) {
           b.dataset.precio = s.precio;
+          b.dataset.base = s.precioBase;
           tarjeta.querySelector(".precio").innerHTML = s.precio < s.precioBase
             ? `<s style="font-size:16px;font-weight:400;color:#7a6a8c">Bs ${s.precioBase}</s> Bs ${s.precio}`
             : "Bs " + s.precio;
